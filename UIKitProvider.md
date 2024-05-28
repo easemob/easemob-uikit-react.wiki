@@ -1,4 +1,4 @@
-# UIKitProvider
+## 组件说明
 
 `easemob-chat-uikit` 提供 `UIKitProvider` 组件来管理数据。 `UIKitProvider` 不渲染任何 UI, 只用来为其他组件提供全局的 context，它自动监听 SDK 事件, 在组件树中向下传递数据来驱动组件更新，在 `UIKitProvider` 中支持配置：1.SDK 和 UIKit 初始化配置；2.国际化文案；3.自定义表情回复的表情；4.需要展示和隐藏的features; 5.主题相关配置。UIKit 中其他组件必须用 `UIKitProvider` 包裹。
 
