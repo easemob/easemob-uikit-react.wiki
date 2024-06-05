@@ -1,14 +1,16 @@
-## 聊天消息
+## 功能介绍
 
 `Chat` 组件为聊天界面，提供了以下功能:
 
 - 发送和接收消息, 包括文本、表情、图片、语音、视频、文件、名片和合并类型的消息。
-- 对消息进行表情回复、引用、撤回、删除、翻译和修改的操作。
+- 对消息进行表情回复、引用、撤回、删除、转发、固定、翻译和修改的操作。
+- 展示消息状态(发送中、发送成功、已送达、已读、发送失败)。
 - 清除本地消息。
 - 删除会话。
 - 从服务器拉取历史消息（消息漫游）。
-
-[](./image2/chat.png)
+- 展示正在输入状态。
+- 跳转到最新消息。
+- 音视频通话。
 
 ## 使用示例
 
@@ -26,7 +28,8 @@ const ChatContainer = () => {
 };
 ```
 
-![img](@static/images/uikit/chatweb/buble1.png =400x450)
+<img src="https://github.com/easemob/easemob-uikit-react/assets/18299198/53cadc31-f8eb-4e07-9b22-3ad342f2a157" alt="chat" width="600"/>
+
 
 ## 自定义
 
@@ -50,7 +53,7 @@ const ChatContainer = () => {
     return (
       <TextMessage
         bubbleStyle={{ background: "hsl(135.79deg 88.79% 36.46%)" }}
-        shape="square"
+        shape="ground"
         status={msg.status}
         avatar={<Avatar style={{ background: "pink" }}>A</Avatar>}
         textMessage={msg}
@@ -74,7 +77,8 @@ const ChatContainer = () => {
 };
 ```
 
-![img](@static/images/uikit/chatweb/buble2.png =400x450)
+<img src="https://github.com/easemob/easemob-uikit-react/assets/18299198/145e2650-49cb-45c4-ba83-060f37cfeb92" width="500" alt="message" />
+
 
 ### 在消息编辑器中添加自定义图标
 
@@ -114,16 +118,16 @@ const ChatContainer = () => {
 };
 ```
 
-![img](@static/images/uikit/chatweb/editor2.png =400x450)
+<img src="https://github.com/easemob/easemob-uikit-react/assets/18299198/c7c9f86f-640e-4025-8afb-d11cf83c0023" width="500" alt="input">
 
 ### 实现发送自定义消息
 
 1. 使用 `messageStore` 中提供的 `sendMessage` 方法发送自定义消息。
 2. 使用 `renderMessage` 渲染自定义消息。
 
-:::tip
+**tip**
 为了保证消息在当前会话中展示，消息中的 `to` 字段必须是对方的用户 ID 或者群组的 ID。
-:::
+
 
 ```jsx
 import React from "react";
@@ -141,7 +145,14 @@ const ChatContainer = () => {
   // 展示自定义消息
   const renderCustomMsg = (msg) => {
     return (
-      <div>
+      <div 
+        style={{
+          background: 'hsla(203, 100%,60%, 1)',
+          margin: '100px',
+          borderRadius: '30px',
+          textAlign: 'center',
+        }}
+      >
         <h1>Business Card </h1>
         <div>{msg.customExts.id}</div>
       </div>
@@ -171,7 +182,7 @@ const ChatContainer = () => {
 
   // 实现发送自定义消息
   const sendCustomMessage = () => {
-    const customMsg = AgoraChat.message.create({
+    const customMsg = EasemobChat.message.create({
       type: "custom",
       to: "targetId", //消息接收方：单聊为对端用户 ID，群聊为群组 ID。
       chatType: "singleChat",
@@ -195,7 +206,8 @@ const ChatContainer = () => {
 };
 ```
 
-![img](@static/images/uikit/chatweb/custom-msg.png =400x450)
+<img src="https://github.com/easemob/easemob-uikit-react/assets/18299198/9e897f07-6fb3-476d-85b2-af814f0335a7" width="500" alt="img"/>
+
 
 ## Chat 组件属性总览
 
