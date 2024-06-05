@@ -1,4 +1,4 @@
-## 通讯录
+## 组件介绍
 
 `ContactList` 组件用于展示通讯录，包含联系人列表、群组列表和好友请求列表。昵称在中文或者英文的情况下可以实现按首字母分类。
 
@@ -18,15 +18,17 @@ const Conversation = () => {
 };
 ```
 
-[](./image2/contactList.png)
+![image](https://github.com/easemob/easemob-uikit-react/assets/18299198/354c203f-880e-4f9d-96de-4ecc85810e4c)
+![image](https://github.com/easemob/easemob-uikit-react/assets/18299198/562164fe-0acf-43c2-a38c-3f172c27802f)
+
 
 ## 自定义联系人列表
 
 下面示例了怎样自定义 ContactList 组件。
 
-### 自定义联系人列表 Header
+### 自定义通讯录列表项
 
-例如，将通讯录页面默认标题名称**联系人列表**修改为**自定义 Header**，示例代码如下。
+例如，将通讯录里面加一项黑名单。
 
 ```jsx
 import React, { useEffect, useState } from "react";
@@ -36,13 +38,26 @@ import "easemob-chat-uikit/style.css";
 const ContactListContainer = () => {
   return (
     <div style={{ width: "30%", height: "100%" }}>
-      <ContactList header={<div>自定义 Header</div>} />
+      <ContactList menu={[
+              'contacts',
+              'groups',
+              'requests',
+              {
+                title: '黑名单',
+                data: [
+                  {
+                    remark: '大雷',
+                    userId: 'dalei',
+                  }
+                ],
+              },
+            ]}/>
     </div>
   );
 };
 ```
 
-[](./image2/contact-header.png)
+![image](https://github.com/easemob/easemob-uikit-react/assets/18299198/570c6f63-1228-4637-94e1-0d17985b3c92)
 
 ### 设置成可选择的联系人列表
 
@@ -57,20 +72,20 @@ const ContactListContainer = () => {
   return (
     <div style={{ width: "30%", height: "100%" }}>
       <ContactList
-        onCheckboxChange={handleSelect}
+        onCheckboxChange={() => {}}
         checkable
-        menu={["contacts"]}
+        menu={['contacts']}
         hasMenu={false} // 只有一个菜单项时生效
         header={<></>}
-        checkedList={checkedList}
-        defaultCheckedList={defaultCheckedUsers || []}
+        checkedList={[{ id: 'zd1', type: 'contact' }]}
+        defaultCheckedList={[{ id: 'pfh', type: 'contact' }]}
       />
     </div>
   );
 };
 ```
+![image](https://github.com/easemob/easemob-uikit-react/assets/18299198/b01a665c-29ab-4633-b028-f90bf5219446)
 
-[](./image2/contact-select.png)
 
 ## ContactList 属性总览
 
