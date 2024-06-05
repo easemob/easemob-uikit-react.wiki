@@ -4,7 +4,6 @@
 - 对于单聊, 会话展示的名称为对方昵称，若对方未设置昵称则展示对方的用户 ID，会话头像是对方的头像，如果没有设置则使用默认头像。
 - 对于群聊，会话名称为当前群组的名称，头像为默认头像。
 
-[](./image2/conversation.png)
 
 ## 使用示例
 
@@ -21,25 +20,7 @@ const Conversation = () => {
   );
 };
 ```
-![img](@static/images/uikit/chatweb/cvs-header1.png =200x450)
-
-## 使用示例
-
-```jsx
-import React, { useEffect, useState } from 'react';
-import { ConversationList } from 'easemob-chat-uikit';
-import 'easemob-chat-uikit/style.css';
-
-const Conversation = () => {
-  return (
-    <div style={{ width: '30%', height: '100%' }}>
-      <ConversationList />
-    </div>
-  );
-};
-```
-
-![img](@static/images/uikit/chatweb/cvs-header1.png =200x450)
+![image](https://github.com/easemob/easemob-uikit-react/assets/18299198/ba0849ed-acbd-4a3e-9b9d-360f4fc497e9)
 
 ## 自定义会话列表
 
@@ -70,13 +51,14 @@ const Conversation = () => {
 
 ```css
 .conversation {
-  background-color: '#03A9F4';
+  background-color: '#00bcd4';
   height: 100%;
   width: 100%;
 }
 ```
 
-![img](@static/images/uikit/chatweb/cvs-bg.png =200x450)
+![image](https://github.com/easemob/easemob-uikit-react/assets/18299198/c8371b62-400b-432b-b7ad-e53d3ee4f553)
+
 
 ### 自定义会话列表页面的 header
 
@@ -114,7 +96,7 @@ const Conversation = () => {
 };
 ```
 
-![img](@static/images/uikit/chatweb/cvs-header2.png =200x450)
+![image](https://github.com/easemob/easemob-uikit-react/assets/18299198/52013285-eaf3-4cc6-9f2e-a9c7f8884f96)
 
 ### 设置用户的头像和昵称
 
@@ -163,7 +145,8 @@ const Conversation = () => {
 };
 ```
 
-![img](@static/images/uikit/chatweb/cvs-nick.png =200x450)
+![image](https://github.com/easemob/easemob-uikit-react/assets/18299198/707076d7-f561-46ec-8d04-91647ccf1509)
+
 
 ### 添加和置顶会话
 
@@ -227,8 +210,7 @@ const Conversation = () => {
 };
 ```
 
-![img](@static/images/uikit/chatweb/cvs-action.png =200x450)
-
+![image](https://github.com/easemob/easemob-uikit-react/assets/18299198/db162dce-2f0e-4197-a641-f32d13d13753)
 
 ## ConversationList 属性总览
 
