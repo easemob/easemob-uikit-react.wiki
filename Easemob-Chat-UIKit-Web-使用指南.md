@@ -1,6 +1,6 @@
 ## 简介
-<img src="https://github.com/easemob/easemob-uikit-react/assets/18299198/bdb3fcb3-39cc-4293-a94e-6b1ab661c33c" alt="image" width="500">
-<img src="https://github.com/easemob/easemob-uikit-react/assets/18299198/81bb0379-2329-46dd-93fb-031665707a1c" alt="image" width="500">
+<img src="https://github.com/easemob/easemob-uikit-react/assets/18299198/bdb3fcb3-39cc-4293-a94e-6b1ab661c33c" alt="image" width="440">
+<img src="https://github.com/easemob/easemob-uikit-react/assets/18299198/81bb0379-2329-46dd-93fb-031665707a1c" alt="image" width="440">
 
 easemob-chat-uikit 是基于环信 IM SDK 的一款 UI 组件库，包含三个级别的组件：通用的纯 UI 组件，和包含聊天业务逻辑的 module 组件，以及可以完整使用的容器组件, 组件内部集成了 IM SDK，用户可以使用 UIKit 快速搭建应用，同时 UIKit 也提供扩展和定制化能力，开发者可根据实际业务需求利用该库自定义 IM 应用。
 
